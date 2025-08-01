@@ -1,35 +1,68 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import React, { useState } from "react";
+import { motion } from "motion/react";
 
-function App() {
-  const [count, setCount] = useState(0)
+const App = () => {
+  const [sent, setSent] = useState(false);
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+    <div className="grid place-items-center w-[95%] min-h-dvh mx-auto">
+      <div className="bg-neutral-200 rounded-2xl p-3 w-full max-w-[600px]">
+        <form className="relative pr-20">
+          <input
+            className="rounded-full bg-white-opaque px-5 py-3 w-full outline-none"
+            placeholder="Email"
+          />
+          <motion.button
+            layout
+            type="button"
+            style={{
+              borderRadius: 999,
+              backgroundColor: sent ? "#8aca65" : "#ffffff",
+              color: sent ? "#fff" : "#000",
+              width: sent ? "100%" : "5rem",
+            }}
+            onClick={() => setSent((s) => !s)}
+            className="flex items-center justify-center cursor-pointer bg-white absolute right-0 top-0 bottom-0 h-12 w-20"
+          >
+            <motion.span layout className="block">
+              <SendHorizontal />
+            </motion.span>
+            {sent && (
+              <motion.span
+                layout
+                initial={{ opacity: 0, x: "50%" }}
+                animate={{
+                  opacity: 1,
+                  x: 0,
+                  transition: { delay: 0.3 },
+                }}
+                className="ml-2"
+              >
+                Sent!
+              </motion.span>
+            )}
+          </motion.button>
+        </form>
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
-}
+    </div>
+  );
+};
 
-export default App
+const SendHorizontal = () => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="24"
+    height="24"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <path d="m3 3 3 9-3 9 19-9Z" />
+    <path d="M6 12h16" />
+  </svg>
+);
+
+export default App;
